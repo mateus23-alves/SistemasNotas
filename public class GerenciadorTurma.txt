@@ -1,0 +1,55 @@
+public class GerenciadorTurma {
+ 
+    private String nomeTurma;
+    private Aluno[] alunos;
+    private int totalAlunos;
+ 
+    public GerenciadorTurma(String nomeTurma) {
+        this.nomeTurma = nomeTurma;
+        this.alunos = new Aluno[4];
+        this.totalAlunos = 0;
+    }
+ 
+    public void cadastrarAluno(Aluno a) {
+        if (totalAlunos >= 4) {
+            System.out.println("Turma com capacidade maxima atingida.");
+        } else {
+            alunos[totalAlunos] = a;
+            totalAlunos++;
+        }
+    }
+ 
+    public void emitirBoletins() {
+        System.out.println("Turma: " + nomeTurma);
+        System.out.println("----------------------------");
+        for (int i = 0; i < totalAlunos; i++) {
+            alunos[i].exibirBoletim();
+        }
+    }
+ 
+    public int contarAprovados() {
+        int aprovados = 0;
+        for (int i = 0; i < totalAlunos; i++) {
+            if (alunos[i].verificarSituacao().equals("APROVADO")) {
+                aprovados++;
+            }
+        }
+        return aprovados;
+    }
+ 
+    public void exibirMaiorMedia() {
+        Aluno melhor = alunos[0];
+        for (int i = 1; i < totalAlunos; i++) {
+            if (alunos[i].calcularMedia() > melhor.calcularMedia()) {
+                melhor = alunos[i];
+            }
+        }
+        System.out.println("Aluno com maior media: " + melhor.getNome());
+        System.out.printf("Media: %.2f%n", melhor.calcularMedia());
+    }
+ 
+    public String getNomeTurma() { return nomeTurma; }
+    public int getTotalAlunos() { return totalAlunos; }
+    public Aluno[] getAlunos() { return alunos; }
+}
+ 

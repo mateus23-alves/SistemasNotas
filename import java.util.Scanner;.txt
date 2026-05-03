@@ -1,0 +1,87 @@
+import java.util.Scanner;
+ 
+public class TesteNotas {
+ 
+    public static void main(String[] args) {
+ 
+        Scanner scanner = new Scanner(System.in);
+ 
+        // Passo 1 - Criar o gerenciador de turma
+        GerenciadorTurma turma = new GerenciadorTurma("3o Ano A");
+ 
+        // Passo 2 - Criar os alunos
+        Aluno a1 = new Aluno("Beatriz Souza", "2024001");
+        Aluno a2 = new Aluno("Felipe Andrade", "2024002");
+        Aluno a3 = new Aluno();
+ 
+        // Passo 3 - Lancar notas para o aluno default antes de cadastrar
+        a1.lancarNotas(8.0, 7.5, 9.0);
+        a2.lancarNotas(4.0, 3.5, 5.0);
+        a3.lancarNotas(6.0, 7.0, 8.0);
+ 
+        // Passo 4 - Cadastrar os alunos na turma
+        turma.cadastrarAluno(a1);
+        turma.cadastrarAluno(a2);
+        turma.cadastrarAluno(a3);
+ 
+        // Menu interativo
+        int opcao;
+ 
+        do {
+            System.out.println();
+            System.out.println("===== SISTEMA DE NOTAS - 3o Ano A =====");
+            System.out.println("1 - Emitir boletins de todos os alunos");
+            System.out.println("2 - Exibir quantidade de alunos aprovados");
+            System.out.println("3 - Exibir aluno com maior media");
+            System.out.println("4 - Lancar notas para um aluno pelo indice");
+            System.out.println("0 - Sair do sistema");
+            System.out.print("Escolha uma opcao: ");
+ 
+            opcao = scanner.nextInt();
+ 
+            switch (opcao) {
+                case 1:
+                    turma.emitirBoletins();
+                    break;
+ 
+                case 2:
+                    int aprovados = turma.contarAprovados();
+                    System.out.println("Quantidade de alunos aprovados: " + aprovados);
+                    break;
+ 
+                case 3:
+                    turma.exibirMaiorMedia();
+                    break;
+ 
+                case 4:
+                    System.out.print("Digite o indice do aluno (0, 1 ou 2): ");
+                    int indice = scanner.nextInt();
+ 
+                    if (indice < 0 || indice >= turma.getTotalAlunos()) {
+                        System.out.println("Indice invalido.");
+                    } else {
+                        System.out.print("Digite a nota 1: ");
+                        double n1 = scanner.nextDouble();
+                        System.out.print("Digite a nota 2: ");
+                        double n2 = scanner.nextDouble();
+                        System.out.print("Digite a nota 3: ");
+                        double n3 = scanner.nextDouble();
+ 
+                        turma.getAlunos()[indice].lancarNotas(n1, n2, n3);
+                        turma.getAlunos()[indice].exibirBoletim();
+                    }
+                    break;
+ 
+                case 0:
+                    System.out.println("Sistema encerrado.");
+                    break;
+ 
+                default:
+                    System.out.println("Opcao invalida. Tente novamente.");
+            }
+ 
+        } while (opcao != 0);
+ 
+        scanner.close();
+    }
+}

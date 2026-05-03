@@ -1,0 +1,22 @@
+SistemaNotas
+Sistema de controle de notas escolares com menu interativo desenvolvido em Java.
+Tecnologia
+
+Java 17
+IDE: IntelliJ IDEA ou Eclipse
+
+Como executar
+
+Abra a pasta src no terminal
+Compile: javac Aluno.java GerenciadorTurma.java TesteNotas.java
+Execute: java TesteNotas
+
+Classes
+
+Aluno - Representa um aluno com três notas, calcula média e verifica situação
+GerenciadorTurma - Agrupa até 4 alunos e gerencia os boletins da turma
+TesteNotas - Classe principal com o método main e menu interativo
+
+Aluno
+Nome: [Seu Nome]
+Turma: [Sua Turma]
